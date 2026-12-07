@@ -2,6 +2,7 @@
   "name": "Cards",
   "layouts": { "system": 20.51 },
   "min": { "title": 70, "sub": 30, "end": 60 },
+  "titleLines": 2,
   "endLines": 2,
   "theme": false
 }

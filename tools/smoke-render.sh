@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # End-to-end recipe check: a HyperFrames project from a look's skeleton, check, GIF render, gifpack, gifcheck and the loop seam
-# usage: smoke-render.sh [dir] [look/layout, e.g. board/stage, board/actors, cards/system; a bare layout is Board's] [theme.json]
+# usage: smoke-render.sh [dir] [look/layout, e.g. board/stage, board/actors, cards/system, poster/columns; a bare layout is Board's] [theme.json]
 set -euo pipefail
 here="$(cd "$(dirname "$0")/.." && pwd)"
 R="$here/skills/linkedin-lesson/recipe"

@@ -124,3 +124,23 @@ test("a \"|\" in a Board conclusion and an unknown look: exit 2", () => {
   assert.equal(unknown.status, 2);
   assert.match(unknown.stderr, /unknown look "grid"/);
 });
+
+// the poster look: one title line, a two-line subtitle on the right, a two-line conclusion, no theme
+test("preview --look poster: the columns layout by default, sizes against the poster minimums", () => {
+  const out = join(tmp, "poster.png");
+  const r = run("--look", "poster", "--title", "Timeouts", "--sub", "Why a page waits for a silent service", "--end", "Never wait|without a limit.", "--series", "7/30", "--sign", "Ann Author", "--out", out);
+  assert.equal(r.status, 0, r.stderr);
+  assert.match(r.stdout, /title 140 \(min 70\), sub 34 \(min 28\), end 80 \(min 60\), series 7\/30/);
+  assert.ok(statSync(out).size > 10000, "screenshot is not empty");
+});
+test("preview --look poster: a two-line title and a theme are exit 2, a long title is exit 3", () => {
+  const two = run("--look", "poster", "--title", "Time|outs", "--out", join(tmp, "x.png"));
+  assert.equal(two.status, 2);
+  assert.match(two.stderr, /one line in Poster/);
+  const theme = run("--look", "poster", "--title", "Short", "--theme", "theme.json", "--out", join(tmp, "x.png"));
+  assert.equal(theme.status, 2);
+  assert.match(theme.stderr, /Poster look takes no brand theme/);
+  const long = run("--look", "poster", "--title", "Why every short transaction keeps the pool free", "--sub", "Why the pool runs dry", "--out", join(tmp, "poster-long.png"));
+  assert.equal(long.status, 3, long.stderr);
+  assert.match(long.stderr, /title/);
+});

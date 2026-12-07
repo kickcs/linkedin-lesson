@@ -13,7 +13,7 @@ from `SKILL.md` by a relative path (`$S`, `$R` in the skill).
   installer `kit.mjs`; `chrome.mjs` and `serve.mjs` are their helpers.
   The tests import the logic from these files.
 - Each look lives in `recipe/looks/<id>/`: `look.md`, `look.json` (name, layouts with their
-  skeleton's DUR, the preview's minimum font sizes, the conclusion's lines, whether it takes a theme), `kit/` and `layouts/`.
+  skeleton's DUR, the preview's minimum font sizes, the title's and the conclusion's lines, whether it takes a theme), `kit/` and `layouts/`.
   `kit/` and `layouts/` are copied into each lesson project, so they cannot import anything outside
   the kit. The first look in `recipe/looks.md` is the default (`DEFAULT_LOOK` in `kit.mjs`).
 - A new look is a new folder: its engine reports the steps of its pace function to

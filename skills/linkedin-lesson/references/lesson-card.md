@@ -47,6 +47,8 @@ The look from step 4 and its layout for the lesson type, as the look's `look.md`
   place as a list.
 - **Cards:** `system` for every type; which parts are cards, in which row, and what the main card
   holds (a steps panel, a pool, a cache); in “how they differ”, the two columns.
+- **Poster:** `columns` for every type; which part takes which cell, what the hero number shows (a
+  wait, a count), and the focus zones: each part, and each wire the light lights alone.
 
 What we do not draw, though it is true: one line, so that the diagram holds only the key points. A
 side branch of the mechanism (a failed retry, a second cycle) goes here too. If the GIF then shows a
@@ -63,14 +65,14 @@ Numbers without a source do not go here.
 ## Frame
 
 - **Title:** the technique's name on one line, up to ~20 characters: `Transactional *outbox*`. The
-  accent in `*asterisks*` gets a chalk line in Board; Cards has no accent and drops the asterisks.
-  Stands from frame 0.
+  accent in `*asterisks*` gets a chalk line in Board; Cards and Poster have no accent and drop the
+  asterisks. Stands from frame 0.
 - **Subtitle:** the question or problem the GIF answers, up to ~40 characters:
   `How a transfer survives a crash`. Stands from frame 0 under the title.
 - **Conclusion:** what the technique gives, up to 8 words and ~30 characters, the accent in
-  `*asterisks*` in Board: one line in Board, one or two (“|”) in Cards. The last event.
+  `*asterisks*` in Board: one line in Board, one or two (“|”) in Cards and Poster. The last event.
 - **Series** (if the post is from a numbered series): `1/30`, the number and the series length — in
-  the GIF, “Day 1 of 30” and a tick strip.
+  the GIF, the look's series mark (“Day 1 of 30”).
 - **Frame signature:** the “Frame signature” line of the brand profile; if there is no such line, no
   signature.
 - **Look:** the look from step 4 (`board` or another id from `looks.md`) and its layout.
@@ -82,7 +84,7 @@ Numbers without a source do not go here.
 ## Zones
 
 The zones of the look and layout (`look.md`, Layouts: in Board's stage — scaffold, scenes, board; in
-Cards — parts, states and chips, band), each with what of this lesson goes into it: what stands from
+Cards — parts, states and chips, band; in Poster — parts, hero, states and chips, band), each with what of this lesson goes into it: what stands from
 frame 0, what each step changes and when it leaves, what accumulates. Each fact lives in one zone.
 
 ## Texts in the frame
@@ -95,7 +97,8 @@ In a silent GIF the captions carry what a voice would say in a video, so they ar
 - a term appears together with its object or later, and in the same frame gets a plain-words
   explanation: “Worker — carries notes to the bank”;
 - a caption stands next to the object it is about;
-- pause questions go on the scene, next to the object they ask about;
+- a caption is a statement: the GIF teaches and asks the viewer nothing (`motion.statements` in
+  `frame.md`); a question goes only into the post's hook;
 - a backend lesson shows the data a step changes: the status field under the database row
   (`status: pending` → `done`), the request on the line to the service (`POST #42 $100`), the
   response back (`200 paid`) and the response to the client (`202 accepted`). The viewer sees where
@@ -115,8 +118,15 @@ next to the chip `200 balance 340`. A chip flies about 1 s. The first pass throu
 one action at a time; a replay (ten payments after one) can put several actions under one caption,
 because the viewer has already seen each of them.
 
+Where to look: each action takes about 0.8 s with a 0.2 s gap, in the order the request travels:
+the tap, the request, the parts it reaches, the replies, the result (`motion.eye` in `frame.md`).
+Motion goes only to what the current caption talks about. In a look with focus (Poster), each line
+also names the zones the light is on, and the cause stays lit with its effect; Board and Cards have
+no focus, so there the order and the motion alone lead the eye.
+
 Three shortcuts keep the GIF on its main path. A usual day that only sets the scene (a payment that
-goes through) takes two captions, the request and the answer; the steps the failure comes from stay
+goes through) takes at most two captions, the request and the answer, or one when both fit it (“On
+a usual day both services answer in 0.1 s”); the steps the failure comes from stay
 one action per caption. Two results of one event in a row (the breaker closes, the payment is marked
 paid) share one caption. A montage of identical events under one caption (five shoppers failing in
 turn) moves on every 0.25 s, because each event keeps its name on the scene.
@@ -135,12 +145,12 @@ Pace: drawing starts no later than 0.5 s; the first event with text comes 0.5 s 
 participants are drawn; the next one comes when the current text has been read at 16.5 characters
 per second from its appearance, and no earlier than the end of the motion + 0.5 s. The characters
 next to each line are counted as `motion.pace` in `frame.md` says: a chip that repeats its caption
-counts none, and neither does the intro. The pause question and its answer follow
-`motion.question` there: an answer the viewer has already seen comes at once. In a “why” lesson each
-benefit is first visible on the scene, then its line appears.
+counts none, and neither does the intro. The outcome comes at once as the result (`60.0 s`), not
+counted up. In a “why” lesson each benefit is first visible on the scene, then its line appears.
 
 - 0.1 — <what> — <in Board: drawIn | text | cursor | fly | meter | counter | Scene.pop | place | out | seal | …;
-  in Cards: say | chip | packet | enter | hl | done | ring | fix | benefits | …>
+  in Cards: say | chip | packet | enter | hl | done | ring | fix | benefits | …;
+  in Poster: say | focus | tap | chip | packet | hero.run | hero.set | rest | enter | fix | benefits | …>
 
 ## Post text
 
@@ -179,8 +189,11 @@ the cost, if the limit leaves room>
 - [ ] In “why”, the steps after appear on the scene one by one, in the words of “Mechanism”.
 - [ ] In Board, the field below the sheet does not stay empty until the last third of the GIF:
       otherwise the layout is the tall sheet.
-- [ ] The pause question comes before the outcome and holds according to the pace; an answer the
-      viewer has already seen comes at once, not counted up again.
+- [ ] Every caption is a statement; the GIF asks the viewer nothing. The outcome comes at once as
+      the result, not counted up.
+- [ ] The actions go one at a time in the order the request travels, about 0.8 s each; motion goes
+      only to what the caption talks about, and in Poster the light too, the cause lit with its
+      effect.
 - [ ] Events the mechanism counts are drawn one by one, each with its owner's name from the run.
 - [ ] A backend lesson shows the row status, the request and the response at every step where they
       change.

@@ -87,4 +87,16 @@ test("a cards lesson that fades a second early: exit 1, the conclusion is not re
   assert.equal(r.code, 1);
   assert.match(r.stderr, /holds [\d.]+ s, it needs [\d.]+/);
 });
+test("poster columns skeleton: six steps, DUR from look.json, exit 0", async () => {
+  const dur = look("poster").layouts.columns;
+  const r = await run(project("columns", dur, undefined, "poster"));
+  assert.equal(r.code, 0, r.stderr);
+  assert.match(r.stdout, new RegExp(`DUR ${dur.toFixed(2).replace(".", "\\.")}`));
+  assert.equal(r.stdout.split("\n").filter((l) => /→/.test(l)).length, 6);
+});
+test("a poster lesson whose light moves twice within 0.35 s: exit 1 with the engine's error", async () => {
+  const r = await run(project("columns", look("poster").layouts.columns, (s) => s.replace('focus(a + 1.2, "linkBen");', 'focus(a + 1.2, "linkBen"); focus(a + 1.4, "shop");'), "poster"));
+  assert.equal(r.code, 1);
+  assert.match(r.stderr, /at most once in 0\.35 s/);
+});
 test("a folder without a lesson: exit 2", async () => assert.equal((await run(mkdtempSync(join(tmpdir(), "pace-empty-")))).code, 2));

@@ -70,10 +70,10 @@ The first run asks for the brand name and only what it cannot find out itself.
 The skill shows the looks with a sample frame and asks which one to use for each lesson; Board is
 the default.
 
-| Board | Cards |
-| --- | --- |
-| ![Board: transactional outbox](skills/linkedin-lesson/examples/outbox/frame.png) | ![Cards: short transactions](skills/linkedin-lesson/examples/pool/frame.png) |
-| A green chalkboard with a white sheet: a hand-drawn scene, results that accumulate on the board. Takes a brand theme. | Each part of the system is a white rounded card with its state; requests and replies are chips on the links. |
+| Board | Cards | Poster |
+| --- | --- | --- |
+| ![Board: transactional outbox](skills/linkedin-lesson/examples/outbox/frame.png) | ![Cards: short transactions](skills/linkedin-lesson/examples/pool/frame.png) | ![Poster: timeouts](skills/linkedin-lesson/examples/timeouts/frame.png) |
+| A green chalkboard with a white sheet: a hand-drawn scene, results that accumulate on the board. Takes a brand theme. | Each part of the system is a white rounded card with its state; requests and replies are chips on the links. | A printed poster with one giant number; the current action stays bright while the rest of the scene dims. |
 
 The looks are listed in
 [`recipe/looks.md`](skills/linkedin-lesson/recipe/looks.md); each lives in its own folder under

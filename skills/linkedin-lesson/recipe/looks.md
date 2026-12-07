@@ -15,8 +15,13 @@ the look for each lesson at step 4 of the skill; the first one in this list is t
    caption at a time in a band under them. Clean strokes, no theme. Suits a backend lesson where
    requests travel between services and a state changes. Layout: `system`. Sample frame:
    `$S/examples/pool/frame.png`.
+3. **Poster** (`poster`) — a printed poster on warm paper: a heavy headline, hairlines that split
+   the frame into columns, flat ink drawings of the parts and one giant number as the hero; red only
+   for a limit and a cut. Focus keeps the current action bright and dims the rest, so the eye knows
+   where to look. No theme. Suits a lesson around one number the viewer can feel: a wait, a count, a
+   size. Layout: `columns`. Sample frame: `$S/examples/timeouts/frame.png`.
 
 Each look lives in `looks/<id>/`: `look.md` (the look and its engine; read it before writing the
 card's frame sections and before the build), `look.json` (its name, layouts with their skeleton's DUR,
-the preview's minimum font sizes, how many lines the conclusion takes, whether it takes a theme), `kit/` (copied into the project by
+the preview's minimum font sizes, how many lines the title and the conclusion take, whether it takes a theme), `kit/` (copied into the project by
 `bin/kit.mjs --look <id>`) and `layouts/` (`index.html` and a skeleton per layout).

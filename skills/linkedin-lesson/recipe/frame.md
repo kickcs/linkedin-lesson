@@ -11,7 +11,8 @@ principle: frame 0 carries the title and the whole system · up to three key poi
 
 motion:
   rhythm: "first motion before 0.5 s, then one action per event at reading pace (pace), its caption before the action or with it (the lesson card, GIF events), fade 0.35 s; an event that changes before it is read, the viewer reads as “hard and fast”; motion only where it shows a cause, an order or where to look"
-  question: "pause question: the question next to the object it is about or in the caption band, holds for its characters / 16.5 + 1 s, then the answer; while it is up, a counter the answer fills shows `? s`. An answer that repeats what the viewer has already seen (the same wait as before) comes at once as the result (`10.0 s`), its caption tied to the earlier case (“As long as Anna: 10 s”); only a value shown for the first time counts up"
+  eye: "one action at a time, about 0.8 s each with a 0.2 s gap, in the order the request travels (or whatever the lesson follows): the tap, the request, the parts it reaches, the replies, the result; a step with several actions is as long as their motion. Motion goes only to what the current caption talks about, and so does the light in a look that has focus (Poster, its look.md); Board and Cards have no focus and guide the eye by motion and order alone"
+  statements: "the GIF teaches, it does not quiz: every caption is a statement, and no question or `? s` waits on the scene for the viewer's guess. The outcome comes at once as the result (`60.0 s`), not counted up; a short count only shows that a wait is running or reaching its limit. A question is allowed only as the post's hook (SKILL.md, step 6): that is the post text, not the GIF. The examples `outbox` and `pool` predate this rule and still hold a pause question: do not copy it"
   comfort: "no more than three flashes (outlines, blinks) per second; no camera zooms"
   pace: "the next event starts after max(text appearance + characters / 16.5, end of motion + 0.5) s. Characters — the new text the viewer reads in the event: its caption and the labels the caption does not say (a state, a note, a method name it leaves out). A chip, tag or panel row that repeats the caption is read at a glance and not counted (`GET /balance` under “It asks the bank for Anna's balance”, `5 fails → open` under “After 5 in a row, open”); neither are the names of what a caption counts (five names under “Five shoppers”) or text that stood before. The intro is not held for reading: the first event comes 0.5 s after the participants are drawn; the title and the part labels stand from frame 0 and are read along the way, so the intro step counts no characters. 16.5 characters per second sits just below the 17 cps Netflix allows for children's subtitles; 12–15 read as slow in a looping GIF. The conclusion holds for its characters / 16.5 + 1 s from its start"
   duration: "DUR = FADE + 0.7: the 0.35 s fade and as much again of the empty lesson before the seam. FADE = conclusion start + its characters / 16.5 + 1 s. Each look's engine computes the step times with its pace function, and look.json lists the DUR of its skeletons. A lesson at reading pace usually comes out at 30–100 s; there is no limit in seconds: frames are paid for with fps (render.budget); `bin/pace.mjs` prints FADE and DUR of a built lesson in any look and checks them"
@@ -57,14 +58,15 @@ color, not a light one, and is a complete thought with a quoted example, without
 “X + Y”. A backend lesson shows the data a step changes: a database row's status field, the request on
 the line to the service, the response back; the look says how each is drawn.
 
-Subtitle, series (“day/total”, a numbered series of posts: “Day 7 of 30” and a strip of ticks) and the
+Subtitle, series (“day/total”, a numbered series of posts; each look draws its own mark) and the
 author signature (the brand profile's “Frame signature”) go into the look's `chrome` call and stand
 from frame 0.
 
 ## Composition Rules
 
 Frame 0: the title and the whole system; the GIF then moves to the parts. First motion before 0.5 s,
-then one action per event at reading pace (`motion.pace`). The diagram has up to three key points and
+then one action at a time along the request's path (`motion.eye`) at reading pace (`motion.pace`),
+each caption a statement (`motion.statements`). The diagram has up to three key points and
 up to three participants; anything not needed for the conclusion is not drawn. Each part has its
 place: what stood on the left at the start stays on the left. Color carries meaning and never alone:
 the red $0 is also labeled. The character counts given to the look's pace function follow
@@ -85,11 +87,12 @@ global skills and settings.
    `node $R/bin/preview.mjs --look <look> [--layout <layout>] --title "Transactional *outbox*" [--sub "How a transfer survives a crash"] --end "Nothing lost, *nothing paid twice*." [--series 7/30] [--sign "<signature>"] [--theme $B/theme.json] --out frame.png`.
    Without `--layout` it takes the look's first layout (`look.json`). Prints the font sizes after
    shrinking and the look's minimum for each: `title 35 (min 26), sub 15 (min 12), end 21 (min 17)`.
-   Exit 0 — it fits; 3 — a line shrank below its threshold (stderr names the line: shorten it or
-   break the title with “|”); 1 — the PNG was not written or the fonts did not load; 2 — bad
-   arguments (including an unknown look or layout, a theme for a look that takes none, three title
-   lines, a subtitle with a two-line title, more conclusion lines than the look takes — `endLines`
-   in `look.json` — and a series not in the form “day/total”).
+   Exit 0 — it fits; 3 — a line shrank below its threshold (stderr names the line: shorten it or,
+   in a look with two title lines, break the title with “|”); 1 — the PNG was not written or the
+   fonts did not load; 2 — bad arguments (including an unknown look or layout, a theme for a look
+   that takes none, more title lines than the look takes — `titleLines` in `look.json`, one in
+   Poster — a subtitle with a two-line title, more conclusion lines than the look takes —
+   `endLines` — and a series not in the form “day/total”).
 1. `mkdir -p assets compositions renders && node $R/bin/kit.mjs assets/kit --look <look> [--theme $B/theme.json]`
    — the look's engine, icons, fonts, GSAP and, for a look that takes one, the brand theme. GSAP is
    not in the recipe (its license is not MIT): `kit.mjs` takes the pinned version from npm and caches

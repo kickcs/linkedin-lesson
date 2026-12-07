@@ -32,7 +32,7 @@ const MIN = L.min, layouts = Object.keys(L.layouts);
 a.layout = a.layout || layouts[0];
 if (!layouts.includes(a.layout)) usage(`unknown layout of ${L.name}: ${a.layout}, known: ${layouts.join(", ")}`);
 if (a.theme && !L.theme) usage(`the ${L.name} look takes no brand theme`);
-if (a.title.split("|").length > 2) usage("title: at most two lines, break with \"|\"");
+if (a.title.split("|").length > L.titleLines) usage(L.titleLines === 1 ? `title: one line in ${L.name}, no "|"` : `title: at most ${L.titleLines} lines, break with "|"`);
 if (a.end.split("|").length > L.endLines) usage(L.endLines === 1 ? `conclusion: one line in ${L.name}, no "|"` : `conclusion: at most ${L.endLines} lines in ${L.name}`);
 if (a.sub && a.title.includes("|")) usage("with a subtitle the title is one line: two lines and a question do not fit above the diagram");
 if (a.series && !/^\d+\/\d+$/.test(a.series)) usage(`series is "day/total", e.g. 7/30, got: ${a.series}`);

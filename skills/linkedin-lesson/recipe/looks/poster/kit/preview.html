@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Still key frame before the build: the paper, title, subtitle and conclusion from the card.
+     Open it over http (bin/preview.mjs): Chrome does not load fonts from file://. -->
+<style>
+  @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url("fonts/archivo.woff2") format("woff2"); }
+  @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url("fonts/jetbrains-mono.woff2") format("woff2"); }
+  html, body { margin: 0; background: #F0EDE6; }
+  svg { display: block; }
+</style>
+<script src="icons.js"></script>
+<script src="poster.js"></script>
+</head>
+<body>
+<svg id="frame" viewBox="0 0 1080 1350" width="1080" height="1350"></svg>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search), K = window.Poster;
+  const FONTS = [`800 140px ${K.SANS}`, `700 40px ${K.SANS}`, `500 34px ${K.SANS}`, `600 26px "${K.MONO}"`];
+  await Promise.allSettled(FONTS.map((f) => document.fonts.load(f)));
+  // The font size after shrinking is correct only if the fonts loaded rather than fell back to substitutes
+  const fontsOk = FONTS.every((f) => document.fonts.check(f));
+  const s = K.stage(document.getElementById("frame"));
+  const made = s.chrome(q.get("title") || "", { sub: q.get("sub") || undefined, series: q.get("series") || undefined, sign: q.get("sign") || undefined });
+  const end = q.get("end") ? s.conclusion(q.get("end")) : null;
+  s.render(0);
+  // the two subtitle lines shrink together, so the first one tells the size
+  const size = (node) => +node.getAttribute("font-size");
+  const out = document.createElement("pre");
+  out.id = "out";
+  out.style.display = "none";
+  out.textContent = JSON.stringify({ fontsOk, title: size(made.title[0]), sub: made.sub ? size(made.sub[0]) : null, end: end ? size(end[0]) : null });
+  document.body.appendChild(out);
+})();
+</script>
+</body>
+</html>

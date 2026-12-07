@@ -45,7 +45,7 @@ _Avoid_: framing, example, narrative
 
 **Look**:
 How the GIF is drawn: palette, fonts, zones, layouts and the engine that draws them, such as Board
-(a chalkboard) or Cards (parts as cards). The user picks one per lesson; the story and the card's
+(a chalkboard), Cards (parts as cards) or Poster (a printed poster). The user picks one per lesson; the story and the card's
 content do not change with it.
 _Avoid_: skin, style, theme, variant
 
@@ -58,9 +58,10 @@ A brand's own colors, fonts and stroke roughness for a look that takes one (Boar
 defaults. The frame's zones and sizes stay the same under any theme.
 _Avoid_: skin, style, template
 
-**Pause question**:
-A GIF beat where the scene asks the viewer about the outcome and holds a pause before the answer.
-_Avoid_: quiz, comprehension check
+**Focus**:
+In a look that has it (Poster), the parts of the current action stay bright and the rest of the
+scene dims, so the viewer knows where to look; the title, captions and signature never dim.
+_Avoid_: spotlight, highlight
 
 **Conclusion**:
 The last line of the GIF, which stays on screen until the fade.

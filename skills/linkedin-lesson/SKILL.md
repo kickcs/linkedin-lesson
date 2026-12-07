@@ -91,7 +91,7 @@ The story is the lesson, told to the user in plain words in the user's language 
 frame. Only the user confirms understanding: an approved card, the checks and a subagent's retelling
 find frame errors, but they do not prove that the viewer will understand the lesson.
 
-Decide six things:
+Decide five things:
 
 - **Lesson type** — the question the GIF answers. The type sets the flow:
   - “why” (a pattern, a trick): the usual way → one failure → the fix, where the term is first named →
@@ -119,10 +119,6 @@ Decide six things:
   give each its own steps, benefits and cost, so a gain of one is never credited to the other. The
   main path only: a side branch (a failed retry, a second cycle) is offered as optional, and by
   default goes to “what we do not draw”.
-- **Pause question** — one question to the viewer before the outcome the lesson exists for: in “why”,
-  before the failure's outcome (“How much does Anna get?”); in “how it works”, before the result of
-  the last part; in “how they differ”, before the result of the second side. The viewer guesses
-  first, then sees the answer.
 - **Analogy** and **transfer** — for the story and, if needed, for the post text (step 6); the GIF
   has neither:
   - the analogy: three candidates from different areas (things, relationships between people,
@@ -137,7 +133,8 @@ Show the user the text, without frames:
 2. the key points;
 3. the scenario;
 4. the mechanism: the steps before and after, or the fix candidates to pick from;
-5. the GIF's flow — one line per step, the pause question in its place;
+5. the GIF's flow — one line per step, each a statement: the GIF teaches and asks the viewer
+   nothing, and the outcome comes at once as the result (`motion.statements` in `$R/frame.md`);
 6. three analogies, each with the place where it breaks: the user picks one or none;
 7. the transfer.
 
@@ -271,8 +268,8 @@ them to the user along with the frame.
 The preview prints the final font sizes and the look's minimum for each, for Board:
 `title 35 (min 26), sub 15 (min 12), end 21 (min 17)`. Exit code 3 — a line shrank below its
 threshold, and stderr names it: shorten it. Code 2 — bad arguments: an unknown look or layout, a
-theme for a look that takes none, a two-line title together with a subtitle, three title lines, or a
-series not in the form “day/total”. Code 1 — the PNG was not written or the fonts did not load; if the message says
+theme for a look that takes none, a two-line title together with a subtitle, more title lines than
+the look takes (two in Board and Cards, one in Poster), or a series not in the form “day/total”. Code 1 — the PNG was not written or the fonts did not load; if the message says
 “Chrome not found”, set `CHROME=/path/to/chrome`. If the frame could not be taken, show the card
 without the frame and say so.
 

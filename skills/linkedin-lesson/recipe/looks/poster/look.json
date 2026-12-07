@@ -1,0 +1,8 @@
+{
+  "name": "Poster",
+  "layouts": { "columns": 33.04 },
+  "min": { "title": 70, "sub": 28, "end": 60 },
+  "titleLines": 1,
+  "endLines": 2,
+  "theme": false
+}

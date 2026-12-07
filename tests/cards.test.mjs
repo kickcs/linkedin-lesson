@@ -51,7 +51,7 @@ test("index.html loads GSAP, icons.js, then cards.js from assets/kit", () => {
   const [a, b, c] = ["gsap.min.js", "icons.js", "cards.js"].map((f) => html.indexOf(`assets/kit/${f}`));
   assert.ok(a > 0 && b > a && c > b, "gsap.min.js, icons.js, cards.js");
 });
-test("the icons of both looks are one file", () => assert.ok(readFileSync(kit("icons.js")).equals(readFileSync(join(look("board").kit, "icons.js")))));
+test("the icons of the cards and board looks are one file", () => assert.ok(readFileSync(kit("icons.js")).equals(readFileSync(join(look("board").kit, "icons.js")))));
 
 // both engines pace the steps and time the conclusion by the same formula, so pace.mjs reads them alike
 test("Cards.pace and Scene.pace give the same steps, Cards.timing the same FADE and DUR as the board skeleton", () => {

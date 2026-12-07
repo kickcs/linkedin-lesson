@@ -1,6 +1,8 @@
-// Mounts a cards lesson as HyperFrames does (?src=/layouts/system.html or /examples/pool/lesson.html) and checks it
+// Mounts a lesson as HyperFrames does (?src=/layouts/system.html or /examples/pool/lesson.html) and checks it against
+// the look's page settings in window.LOOK: { fonts, title, end, focus } (the fonts to wait for, the minimum title and
+// conclusion sizes, whether the look dims the scene with focus)
 (async () => {
-  const q = new URLSearchParams(location.search), src = q.get("src");
+  const q = new URLSearchParams(location.search), src = q.get("src"), LOOK = window.LOOK;
   const html = await (await fetch(src)).text();
   const tpl = new DOMParser().parseFromString(html, "text/html").querySelector("template");
   const host = document.getElementById("host");
@@ -11,7 +13,7 @@
       host.appendChild(sc);
     } else host.appendChild(document.importNode(node, true));
   }
-  await Promise.all(['900 98px "Overpass"', '800 40px "Overpass"', '500 28px "Overpass"', '400 27px "JetBrains Mono"'].map((f) => document.fonts.load(f)));
+  await Promise.all(LOOK.fonts.map((f) => document.fonts.load(f)));
   const tl = window.__timelines.lesson, dur = tl.duration();
   // suppressEvents=false: otherwise GSAP does not call onUpdate on seek
   const seek = (t) => tl.seek(t, false);
@@ -47,11 +49,11 @@
     }
   }
   check("text stays in the frame and is not smaller than 23", () => ok(bad.length === 0, bad.slice(0, 6).join("; ")));
-  check("title stands at frame 0 and is not shrunk below 70", () => {
+  check(`title stands at frame 0 and is not shrunk below ${LOOK.title}`, () => {
     seek(0);
     const t = [...svg.querySelectorAll('text[data-role="title"]')];
     ok(t.length && t.every((e) => opacity(e) === 1), "no visible title at frame 0");
-    ok(t.every((e) => +e.getAttribute("font-size") >= 70), `title sizes ${t.map((e) => e.getAttribute("font-size"))}`);
+    ok(t.every((e) => +e.getAttribute("font-size") >= LOOK.title), `title sizes ${t.map((e) => e.getAttribute("font-size"))}`);
   });
   check("seeking forward and back gives the same frames", () => {
     // the order of declarations in style="" follows which one was set first; it does not change the frame
@@ -75,7 +77,7 @@
   check("conclusion stays up characters / 16.5 + 1 s and is gone by the end", () => {
     const lines = [...svg.querySelectorAll('text[data-role="conclusion"]')];
     ok(lines.length, "no conclusion (s.conclusion)");
-    ok(lines.every((e) => +e.getAttribute("font-size") >= 60), `conclusion sizes ${lines.map((e) => e.getAttribute("font-size"))}`);
+    ok(lines.every((e) => +e.getAttribute("font-size") >= LOOK.end), `conclusion sizes ${lines.map((e) => e.getAttribute("font-size"))}`);
     const chars = lines.map((e) => e.textContent).join(" ").length, STEP = 0.05;
     let start = null, fade = null;
     for (let i = 0; i * STEP <= dur + 1e-9; i++) {
@@ -101,6 +103,20 @@
     const zero = shown();
     seek(dur);
     eq(shown(), zero);
+  });
+  // focus (a look that has it): frame 0 and the conclusion show the whole scene, the light moves in between, and what
+  // it dims stays readable
+  if (LOOK.focus) check("focus: frame 0 and the conclusion are fully lit, the scene dims in between", () => {
+    const dimmed = () => [...svg.querySelectorAll("g[opacity]")].filter((e) => +e.getAttribute("opacity") < 1);
+    seek(0);
+    eq(dimmed().length, 0, "dimmed at frame 0:");
+    const at = window.LessonPace.conclusion.at;
+    seek(at + 0.4);
+    eq(dimmed().length, 0, "dimmed under the conclusion:");
+    let low = 1;
+    for (let t = 0; t < at; t += 0.25) { seek(t); for (const e of dimmed()) low = Math.min(low, +e.getAttribute("opacity")); }
+    ok(low < 1, "the light never moves");
+    ok(low >= 0.25, `dimmed to ${low}`);
   });
   done({ dur });
 })();

@@ -70,12 +70,13 @@ for (const id of lookIds()) {
       assert.ok(dur > 0, `${name}: DUR ${dur}`);
     }
     for (const k of ["title", "sub", "end"]) assert.ok(l.min[k] > 0, `min.${k}`);
+    assert.ok([1, 2].includes(l.titleLines), `titleLines ${l.titleLines}`);
     assert.ok([1, 2].includes(l.endLines), `endLines ${l.endLines}`);
     assert.equal(typeof l.theme, "boolean");
     for (const f of ["layouts/index.html", "kit/preview.html", "kit/icons.js", "kit/LICENSES.md", "look.md"]) assert.ok(existsSync(join(l.dir, f)), f);
   });
 }
-test("an unknown look names the known ones", () => assert.throws(() => look("grid"), /unknown look "grid", known: board, cards/));
+test("an unknown look names the known ones", () => assert.throws(() => look("grid"), /unknown look "grid", known: board, cards, poster/));
 test("the cards kit goes into a project with GSAP; a theme for it is refused", () => {
   const dest = join(mkdtempSync(join(tmpdir(), "kit-cards-")), "assets/kit");
   assert.deepEqual(installKit(dest, null, "cards"), []);
@@ -84,4 +85,13 @@ test("the cards kit goes into a project with GSAP; a theme for it is refused", (
   const theme = join(dest, "..", "theme.json");
   writeFileSync(theme, "{}");
   assert.throws(() => installKit(dest, theme, "cards"), /Cards look takes no brand theme/);
+});
+test("the poster kit goes into a project with GSAP and its fonts; a theme for it is refused", () => {
+  const dest = join(mkdtempSync(join(tmpdir(), "kit-poster-")), "assets/kit");
+  assert.deepEqual(installKit(dest, null, "poster"), []);
+  for (const f of ["poster.js", "icons.js", "gsap.min.js", "fonts/archivo.woff2", "fonts/jetbrains-mono.woff2"]) assert.ok(existsSync(join(dest, f)), f);
+  assert.ok(!existsSync(join(dest, "cards.js")), "no cards engine in a poster project");
+  const theme = join(dest, "..", "theme.json");
+  writeFileSync(theme, "{}");
+  assert.throws(() => installKit(dest, theme, "poster"), /Poster look takes no brand theme/);
 });

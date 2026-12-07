@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+  </head>
+  <body>
+    <template>
+      <style>
+        @font-face { font-family: "Archivo"; font-weight: 100 900; font-stretch: 62% 125%; src: url("assets/kit/fonts/archivo.woff2") format("woff2"); }
+        @font-face { font-family: "JetBrains Mono"; font-weight: 100 800; src: url("assets/kit/fonts/jetbrains-mono.woff2") format("woff2"); }
+        #lesson-root { position: absolute; inset: 0; overflow: hidden; background: #F0EDE6; }
+        #lesson-root svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; }
+      </style>
+      <div id="lesson-root" data-composition-id="lesson" data-width="1080" data-height="1350">
+        <svg class="lesson" viewBox="0 0 1080 1350" width="100%" height="100%" data-layout-allow-overflow="" data-layout-ignore=""></svg>
+      </div>
+      <script>
+        (() => {
+          // "Columns" layout in the poster look: the service and its giant number on top, the person and two parts in
+          // the columns below; focus keeps the current action bright. The example lesson is why a page needs a timeout;
+          // the build replaces texts, parts and steps with the card; the zones, focus, pace and the timeline tail stay.
+          const K = window.Poster;
+          const T = {
+            title: "Timeouts", sub: "Why a page waits for a silent service", sign: "Your Name",
+            shop: "Shop service", shopNote: "builds the page", benName: "Ben",
+            cat: "Catalog", catNote: "name and price", recs: "Recommendations", recsNote: "You may also like",
+            product: ["Open-ear", "headphones"], cart: "Add to cart", skipped: "skipped",
+            getPage: "GET /product/42", getItem: "GET /item/42", getSimilar: "GET /similar/42", ok: "200 · 0.1 s", page: "200 page",
+            noLimit: "no limit", limit: "timeout: 0.3 s", noReply: "no reply", loading: "still loading",
+            e1: ["Ben opens a product page. On a usual day", "both services answer in 0.1 s."],
+            e2: ["Then Recommendations hangs.", "The service waits for it with no limit."],
+            e3: ["A minute later, Ben's page", "is still loading."],
+            fixH: "The fix: a timeout",
+            fix1: ["Wait for Recommendations at most 0.3 s.", "It usually answers in 0.1 s."],
+            r: ["At 0.3 s the service stops waiting", "and skips “You may also like”."],
+            end: "Never wait|without a limit.",
+          };
+
+          // what the viewer reads anew in each step (frame.md, motion.pace): the caption; chips and tags that repeat it
+          // count none, and the intro counts none. One action at a time (motion.eye), so a step with several actions is
+          // as long as its motion
+          const P = K.step;
+          const steps = K.pace([
+            P([], 0.5, 0),
+            P([...T.e1], 5.9, 0.1),
+            P([...T.e2], 6.2, 0.1),
+            P([...T.e3], 0.9, 0.1),
+            P([T.fixH, ...T.fix1], 1.0, 0.2),
+            P([...T.r], 6.85, 0.1),
+          ], 0.2, 16.5);
+          const [, e1, e2, e3, f1, r1] = steps;
+          // the conclusion comes when the last step ends; DUR goes into data-duration of index.html
+          const { END, FADE, DUR } = K.timing(steps[steps.length - 1].end, T.end);
+
+          const root = document.querySelector('[data-composition-id="lesson"]');
+          const s = K.stage(root.querySelector("svg.lesson"), { fade: FADE });
+          const C = s.C, { add, g, rr, tx, solid, stroke, wire, show, showW, rest, enter, chip, packet, zone: Z, focus } = s;
+          s.chrome(T.title, { sub: T.sub, sign: T.sign });
+          const { parts: PARTS, over: OVER, links: LINKS } = s.layers;
+
+          // ---- PARTS from frame 0, each in its focus zone. The service with its clock: stopwatch, limit tag, hero number
+          Z("shop", () => { s.label(60, 241, null, T.shop, 42); s.note(60, 282, T.shopNote); s.shop(60, 330); });
+          let sw, tagRest, hero, heroRest, handRest, handLive;
+          Z("clock", () => {
+            sw = s.stopwatch(302, 408);
+            s.tagString(392, 192, 310, 316);
+            tagRest = s.tag(392, 192, T.noLimit, C.ink, C.paper);
+            hero = s.hero(375, 464, 645);
+            // the hero and the hand rest at 0.0; a live copy plays the lesson and crossfades back at the fade
+            heroRest = tx(375, 464, "0.0 s", { size: 290, w: 800, ls: -0.055, ws: 0.148, tnum: true }, PARTS);
+            handRest = sw.hand(); handLive = sw.hand();
+          });
+          s.acts.push((t) => handLive.setAttribute("transform", `rotate(${((hero.value(t) % 1) * 360).toFixed(1)} 302 408)`));
+
+          // Ben: the phone, its screen loading until a page comes. The page: headphones, name, button, then the block of
+          // suggestions (three tiles) or a dashed "skipped"
+          const page = (block) => {
+            const q = g(PARTS);
+            solid(rr(87, 675, 186, 106, 16), C.shade, q);
+            stroke("M146 744 V736 a34 34 0 0 1 68 0 V744", C.ink, 11, q);
+            for (const x of [134, 202]) solid(rr(x, 728, 24, 40, 11), C.ink, q);
+            T.product.forEach((str, k) => tx(88, 818 + 28.6 * k, str, { size: 26, w: 700, ls: -0.025 }, q));
+            solid(rr(87, 866, 186, 48, 24), C.ink, q);
+            tx(180, 899, T.cart, { size: 26, w: 600, ls: -0.01, fill: C.screen, anchor: "middle" }, q);
+            if (block === "tiles") {
+              [87, 153, 219].forEach((x) => solid(rr(x, 932, 54, 54, 12), C.shade, q));
+              for (const cx of [106, 122]) { add("circle", { cx, cy: 954, r: 7, fill: C.ink }, q); solid(rr(cx - 2.5, 956, 5, 15, 2.5), C.ink, q); }
+              stroke("M168 970 V962 a12 12 0 0 1 24 0 V970", C.ink, 5, q);
+              solid(rr(232, 949, 28, 22, 8), C.ink, q);
+              add("line", { x1: 236, y1: 957, x2: 256, y2: 957, stroke: C.shade, "stroke-width": 3 }, q);
+            } else {
+              add("path", { d: rr(88.5, 929.5, 183, 59, 14), fill: "none", stroke: C.grey, "stroke-width": 3, "stroke-dasharray": "9 7" }, q);
+              tx(180, 968, T.skipped, { size: 26, w: 600, font: s.MONO, fill: C.ink, anchor: "middle" }, q);
+            }
+            return q;
+          };
+          let skeleton, pageTiles, pageSkipped;
+          Z("ben", () => {
+            s.phone(60, 626); s.label(60, 1084, null, T.benName);
+            skeleton = g(PARTS);
+            solid(rr(87, 675, 186, 106, 16), C.shade, skeleton);
+            stroke("M180 708 A20 20 0 1 1 160 728", C.dim, 6, skeleton);
+            for (const [x, y, w, h, r] of [[88, 801, 150, 18, 9], [88, 830, 104, 18, 9], [87, 866, 186, 48, 24], [87, 929, 186, 60, 14]]) solid(rr(x, y, w, h, r), C.shade, skeleton);
+            pageTiles = page("tiles"); pageSkipped = page("skipped");
+          });
+          // Ben's wait next to his name: a small stopwatch and the value
+          const benTime = (str, from, to) => Z("ben", () => {
+            const q = g(OVER);
+            s.watch(185, 1071, C.ink, q);
+            s.fit([tx(206, 1084, str, { size: 36, w: 700, ls: -0.02, ws: 0.06, st: 80 }, q)], 160);
+            return show(q, from, to, { in: 0.2, out: 0.2, keep: true });
+          });
+          const tap = (from) => Z("ben", () => s.tap(180, 830, from));
+          Z("cat", () => { s.cabinet(396, 724); s.label(388, 1034, null, T.cat); s.note(388, 1082, T.catNote); });
+          // Recommendations: ink while it answers, pale once it hangs
+          let recsRest, recsPale;
+          Z("recs", () => {
+            recsRest = s.shelf(729, 729, C.ink); recsPale = s.shelf(729, 729, C.dim);
+            s.label(716, 1034, null, T.recs); s.note(716, 1082, T.recsNote);
+          });
+
+          // LINKS: Ben ↔ service; a trunk to both parts, then a branch to each, so each lights alone (the one to
+          // Recommendations is cut later at y 572)
+          Z("linkBen", () => wire("M80 466 V626"));
+          Z(["linkCat", "linkRecs"], () => wire("M176 466 V468 Q176 482 190 482 H404"));
+          Z("linkCat", () => wire("M404 482 Q418 482 418 496 V724"));
+          let recsLow, recsCut;
+          Z("linkRecs", () => {
+            wire("M404 482 H726 Q740 482 740 496 V558");
+            recsLow = wire("M740 558 V724");
+            recsCut = g(LINKS);
+            wire("M740 590 V724", recsCut, { color: C.wire, dash: "7 9" });
+            add("line", { x1: 710, y1: 572, x2: 770, y2: 572, stroke: C.red, "stroke-width": 12, "stroke-linecap": "round" }, recsCut);
+          });
+          const UP = [[80, 626], [80, 466]], DOWN = [[80, 466], [80, 626]];
+          const CAT = [[176, 466], [176, 482], [418, 482], [418, 724]], RECS = [[176, 466], [176, 482], [740, 482], [740, 724]];
+          const rev = (pts) => pts.slice().reverse();
+          // requests at y 500, replies at y 552; each chip goes into its link's zone
+          const linkOf = (x) => (x < 300 ? "linkBen" : x < 600 ? "linkCat" : "linkRecs");
+          const ask = (x, label, from, to) => Z(linkOf(x), () => chip(x, 500, label, { dir: x < 300 ? "up" : "down" }, from, to));
+          const reply = (x, label, from, to) => Z(linkOf(x), () => chip(x, 552, label, { reply: true, dir: x < 300 ? "down" : "up" }, from, to));
+          const send = (name, pts, from, dur) => Z(name, () => packet(pts, from, dur));
+
+          let a;
+          // ① A USUAL DAY, one action at a time along the request's path: tap → request → both parts → both replies →
+          // the number → the page
+          a = e1.at;
+          s.say(T.e1, a + 0.1, e2.at);
+          const gone1 = e2.at + 0.1;
+          focus(a + 0.2, "ben");
+          tap(a + 0.35);
+          focus(a + 1.2, "linkBen");
+          ask(96, T.getPage, a + 1.3, gone1);
+          send("linkBen", UP, a + 1.3, 0.6);
+          focus(a + 2.2, "shop", "linkCat", "linkRecs");
+          ask(440, T.getItem, a + 2.3, gone1); ask(754, T.getSimilar, a + 2.3, gone1);
+          send("linkCat", CAT, a + 2.3, 0.6); send("linkRecs", RECS, a + 2.3, 0.6);
+          focus(a + 3.2, "cat", "recs", "linkCat", "linkRecs");
+          reply(440, T.ok, a + 3.3, gone1); reply(754, T.ok, a + 3.3, gone1);
+          send("linkCat", rev(CAT), a + 3.3, 0.6); send("linkRecs", rev(RECS), a + 3.3, 0.6);
+          focus(a + 4.2, "clock");
+          const go = a + 4.35;
+          hero.set(go, 0.1);
+          focus(a + 5.0, "ben", "linkBen");
+          reply(96, T.page, a + 5.1, gone1);
+          send("linkBen", DOWN, a + 5.1, 0.5);
+          const page1 = a + 5.6;
+
+          // ② RECOMMENDATIONS HANGS: pale, "no reply", z; Ben taps again; only the path to Recommendations is lit, so the
+          // light follows the caption; the number with its "no limit" tag keeps going up
+          a = e2.at;
+          s.say(T.e2, a + 0.1, e3.at);
+          focus(a + 0.2, "recs");
+          const hang = a + 0.35;
+          rest(recsRest, hang, 0.4);
+          show(recsPale, hang, null, { in: 0.4 });
+          Z("recs", () => {
+            chip(868, 706, T.noReply, { idle: true }, a + 0.7);
+            [[772, 712, 28], [794, 690, 36], [822, 662, 46]].forEach(([x, y, size], k) => enter(x, y - size / 3, a + 0.85 + 0.12 * k, null, (qq) => tx(x, y, "z", { size, w: 800, fill: C.grey, anchor: "middle" }, qq), OVER));
+          });
+          focus(a + 1.6, "ben");
+          tap(a + 1.75);
+          const load2 = a + 1.9;
+          // Ben's usual-day 0.1 s stays until this tap
+          benTime("0.1 s", page1 + 0.1, load2);
+          hero.set(load2, 0);
+          const gone2 = f1.at + 0.1;
+          focus(a + 2.6, "linkBen", "shop", "linkRecs", "recs");
+          ask(96, T.getPage, a + 2.7, gone2);
+          send("linkBen", UP, a + 2.7, 0.5);
+          ask(754, T.getSimilar, a + 3.4, gone2);
+          send("linkRecs", RECS, a + 3.4, 0.5);
+          focus(a + 4.2, "clock");
+          hero.set(a + 4.3, 0.1);
+          Z("clock", () => s.ring(378, 182, 204, 64, a + 4.3, gone2));
+          hero.run(a + 4.7, a + 6.2, 0.1, 1.6);
+
+          // ③ A MINUTE LATER: the outcome at once as the result, not counted up; then Ben's page is still loading
+          a = e3.at;
+          s.say(T.e3, a + 0.1, f1.at);
+          hero.set(a + 0.1, 60);
+          focus(a + 0.6, "clock", "ben");
+          benTime(T.loading, a + 0.7, f1.at + 0.1);
+
+          // ④ THE FIX: the heading and its line; the tag becomes the limit, the number goes back to 0.0
+          a = f1.at;
+          s.fix(T.fixH, a + 0.1, [[T.fix1, a + 0.4]], r1.at);
+          focus(a + 0.2, "clock");
+          const swap = a + 0.6;
+          rest(tagRest, swap, 0.15);
+          Z("clock", () => enter(484, 214, swap, null, (qq) => s.tag(392, 192, T.limit, C.red, C.white, 310, 316, qq), PARTS));
+          hero.set(swap, 0);
+
+          // ⑤ THE TIMEOUT FIRES under one caption: tap → requests → Catalog's reply → the number reaches 0.3 and goes
+          // red → the scissors cut the wait for Recommendations → the page goes to Ben without the block. The clock
+          // stays lit with the cut and the page: the cause stays lit with its effect
+          a = r1.at;
+          s.say(T.r, a + 0.1, END);
+          focus(a + 0.2, "ben");
+          tap(a + 0.35);
+          focus(a + 1.2, "linkBen", "shop", "linkCat", "linkRecs");
+          ask(96, T.getPage, a + 1.3);
+          send("linkBen", UP, a + 1.3, 0.5);
+          ask(440, T.getItem, a + 2.0); ask(754, T.getSimilar, a + 2.0);
+          send("linkCat", CAT, a + 2.0, 0.5); send("linkRecs", RECS, a + 2.0, 0.5);
+          focus(a + 2.8, "cat", "linkCat");
+          reply(440, T.ok, a + 2.9);
+          send("linkCat", rev(CAT), a + 2.9, 0.5);
+          focus(a + 3.7, "clock");
+          hero.run(a + 3.8, a + 4.5, 0, 0.3);
+          const red = a + 4.5;
+          hero.paint(red, null, C.red);
+          show(sw.limit, red, null, { in: 0.15 }); show(sw.ringing, red, null, { in: 0.15 });
+          focus(a + 4.9, "clock", "linkRecs", "recs");
+          const cut = a + 5.25;
+          Z("linkRecs", () => {
+            const sc = g(OVER, { transform: "matrix(-1 0 0 1 1608 0)" });
+            enter(804, 572, a + 5.0, null, (qq) => s.icon("scissors", 780, 548, 48, { color: C.red, sw: 5 }, qq), sc);
+          });
+          rest(recsLow, cut, 0.15); show(recsCut, cut, null, { in: 0.2 });
+          focus(a + 5.9, "clock", "linkRecs", "ben", "linkBen");
+          reply(96, T.page, a + 6.0);
+          send("linkBen", DOWN, a + 6.0, 0.5);
+          const page2 = a + 6.5;
+          benTime("0.3 s", a + 6.6);
+
+          // the screen: loading until a page comes; the pages leave with Ben's next tap or with the fade
+          showW(skeleton, [[-1, page1, 0, 0.2], [load2, page2, 0.2, 0.2], s.BACK]);
+          show(pageTiles, page1, load2, { in: 0.2, out: 0.2 });
+          show(pageSkipped, page2, null, { in: 0.2 });
+          // the hero and the hand: the resting copies hand over to the live ones at the first change
+          rest(heroRest, go, 0); rest(handRest, go, 0);
+          show(hero.el, go, null, { in: 0 }); show(handLive, go, null, { in: 0 });
+
+          // the conclusion takes the band, lights the whole scene and stays until the fade
+          s.conclusion(T.end, END);
+
+          const tl = gsap.timeline({ paused: true });
+          const clock = { t: 0 };
+          tl.to(clock, { t: DUR, duration: DUR, ease: "none", onUpdate: () => s.render(clock.t) }, 0);
+          s.render(0);
+          window.__timelines = window.__timelines || {};
+          window.__timelines["lesson"] = tl;
+        })();
+      </script>
+    </template>
+  </body>
+</html>

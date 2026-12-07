@@ -74,11 +74,12 @@ links between them, the caption band under them.
 
 - **“why”** — the main card carries a steps panel with a `before` pill (`panel.label`): its rows are
   the steps before, a bracket and a legend under them show what a run holds (“connection taken: 2 s”).
-  The failure plays on the cards, the pause question stands in the band. The fix comes as the fix
+  The failure plays on the cards, and its caption states the outcome. The fix comes as the fix
   list in the band (`s.fix`): the `before` rows leave, the rows after come one by one under an
   `after` pill, each with its line. The replay runs the same scenario on the new steps; the benefits
   list (`s.benefits`) takes the band, each benefit outlined on the cards (`s.ring`) before its line.
-  The skill's `examples/pool` is this flow.
+  The skill's `examples/pool` is this flow; it predates `motion.statements` (`frame.md`), so its pause
+  question is not copied.
 - **“how it works”** — the parts in order: each step highlights a row or a card, sends a chip and
   shows the reply. The skeleton is this flow.
 - **“how they differ”** — two columns of cards, x 40–520 and 560–1040, each with its name at the top;
