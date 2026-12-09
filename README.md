@@ -9,7 +9,7 @@ Cursor, Gemini CLI, OpenCode and others.
 
 The example above and its post text are in
 [`skills/linkedin-lesson/examples/outbox/`](skills/linkedin-lesson/examples/outbox/). The GIF comes
-in two looks, and the skill asks which one for each lesson (see [Looks](#looks)).
+in three looks, and the skill asks which one for each lesson (see [Looks](#looks)).
 
 ## Install
 
@@ -117,8 +117,8 @@ look is a new folder next to the others and a line in `recipe/looks.md`. Run `np
 4. **Look**: pick how the GIF is drawn, from sample frames.
 5. **Lesson card**: events of the GIF, texts, and every number with its source. Numbers from
    experience come from a small prototype run, repeatable with a seed.
-6. **Post text**: three short paragraphs, up to 450 characters, with two or three phrases in bold:
-   an observation from practice, the problem, the solution (`hook-writer`, `no-ai-slop`, `bold`,
+6. **Post text**: a practitioner's take in three short paragraphs, about 300–450 characters, with
+   two or three phrases in bold: a hook, the problem as it happens in practice, the solution (`hook-writer`, `no-ai-slop`, `bold`,
    `postcheck`).
 7. **Approval**: the card, the hook options, the text and a key frame.
 8. **Build**: HyperFrames renders the GIF from the recipe in

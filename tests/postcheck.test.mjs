@@ -10,8 +10,9 @@ const P3 = bold("To solve this, we can use a **transactional outbox**. A worker 
 const GOOD = [P1, P2, P3].join("\n\n");
 
 test("a good post passes", () => assert.deepEqual(checkPost(GOOD), []));
-test("the skill's model post passes", () =>
-  assert.deepEqual(checkPost(readFileSync(new URL("../skills/linkedin-lesson/examples/outbox/post.txt", import.meta.url), "utf8")), []));
+for (const ex of ["timeouts", "outbox"])
+  test(`the skill's example post ${ex} passes`, () =>
+    assert.deepEqual(checkPost(readFileSync(new URL(`../skills/linkedin-lesson/examples/${ex}/post.txt`, import.meta.url), "utf8")), []));
 test("the series hashtag on the last line is fine", () => assert.deepEqual(checkPost(GOOD + "\n\n#30DaysOfAI"), []));
 test("a hashtag right under the paragraph is also the last line", () => assert.deepEqual(checkPost(GOOD + "\n#30DaysOfAI"), []));
 test("a line break inside a paragraph does not split it", () => assert.deepEqual(checkPost(GOOD.replace("outages. We", "outages.\nWe")), []));

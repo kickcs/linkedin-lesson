@@ -162,13 +162,15 @@ marked `**bold**`; order and rules — step 6 of the skill.
 1. <hook> — <mechanism>: <which problem it names>
 
 ```
-<observation: a hook up to 80 characters — for a series post “Day N/30 of explaining AI. <hook>”, up to 80 together —
-what practice leaves out at design time, or the user's own task from work in the first person>
+<hook: one sentence up to 80 characters — for a series post “Day N/30 of explaining AI. <hook>”, up to 80 together —
+a practitioner's question about the technique or the problem, an observation from practice, or the user's own task
+from work in the first person>
 
-<problem: the scenario from the GIF and its **outcome** in plain words, one or two sentences>
+<problem: what often happens in practice, in “we” and in general terms, and whom it **hurts**; the GIF tells the
+scenario, the post does not retell it>
 
-<solution: “To solve this, we can use **<technique>**.” or the same in the user's words, how it works, **what it gives**;
-the cost, if the limit leaves room>
+<solution: “With a **<technique>**, we …” or “To solve this, we can use **<technique>**.”: what it lets us do and
+**the next step it opens**; the cost, if the limit leaves room>
 
 <the series hashtag on one last line, if the post is from a series>
 ```

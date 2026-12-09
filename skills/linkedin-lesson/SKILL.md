@@ -195,41 +195,47 @@ check” section is passed.
 
 ## Step 6. Post text
 
-The post is a practitioner's account in three short paragraphs, up to 450 characters including the
-hashtag, with two or three phrases in bold. The model is `$S/examples/outbox/post.txt` (the lesson's
-final frame `frame.png` and composition `lesson.html` sit next to it); run numbers and the transfer
-go into the post only if the paragraph is unclear without them.
+The post is a practitioner's take in three short paragraphs, about 300–450 characters including the
+hashtag, with two or three phrases in bold. It speaks as “we”, about the work in general: the GIF
+tells the concrete scenario with its names, so the post does not retell it. The model is
+`$S/examples/timeouts/post.txt`, which the user wrote in their own words (the lesson's final frame
+`frame.png` sits next to it); run numbers and the transfer go into the post only if a paragraph is
+unclear without them.
 
-1. **Observation** — what practice often leaves out at design time: “A lot of problems come from
-   outages we don't plan for at design time.” When the user met the problem at work (the story at
-   step 3 often shows it), their task opens the post in the first person: “We had to cut the errors a
-   partner gets from our API.” The first sentence is the hook. Each lesson has its own observation:
-   the sentences above show the paragraph's role, not text to copy.
-2. **Problem** — the lesson's scenario, the same one as in the GIF, and its outcome in plain words,
-   in one or two sentences: “…the bank never gets the request, and Anna gets $0.”
-3. **Solution** — “To solve this, we can use <technique>.”, or the same in the user's words (“One
-   of the fixes is a circuit breaker.”), then how it works in one or two sentences; what it costs, if
-   the limit leaves room. In “how it works” and “how they differ”, the paragraph opens with a sentence
-   in the same role: what the mechanism does, which side to pick when.
+1. **Hook** — the first paragraph, one short sentence: a question a practitioner asks about the
+   technique or the problem (“Do we really need timeouts?”) or an observation from practice (“A lot
+   of problems come from outages we don't plan for at design time.”). When the user met the problem
+   at work (the story at step 3 often shows it), their task can open the post in the first person:
+   “We had to cut the errors a partner gets from our API.” Each lesson has its own hook: the sentences
+   above show the paragraph's role, not text to copy.
+2. **Problem** — what often happens in practice and whom it hurts: our own services, the customer.
+   One or two sentences in “we”: “We often call a service and wait a very long time for its answer.
+   That slows our own services down and hurts the customer's experience.”
+3. **Solution** — what the technique lets us do, in one or two sentences, with the next step it
+   opens: “With a timeout, we quickly see that the service is down … and switch our system to, say,
+   a backup service.” “To solve this, we can use <technique>.” works too; what it costs, if the limit
+   leaves room. In “how it works” and “how they differ”, the paragraph says what the mechanism does,
+   or which side to pick when.
 
 The analogy and the transfer go in as one sentence, only if the paragraph is unclear without them.
 The only hashtag is the series one (below): since 2024 hashtags add no reach on LinkedIn, and
 LinkedIn is removing its hashtag feeds, so a hashtag only helps search.
 
 Hook: call `hook-writer` — 3–4 variants of the first sentence, each on a different mechanism from its
-taxonomy, each a practitioner's observation. The number of variants and the 80-character limit come
+taxonomy, each a practitioner's question or observation. The number of variants and the 80-character limit come
 from this skill, not from `hook-writer`; for a series post the limit is 80 including the label
-“Day N/30 of explaining AI.”, that is ~53 characters for the hook. The hook names the problem, not
-the solution: the solution is in the third paragraph. It does not repeat the frame title verbatim. A
-question is allowed only as the hook and only a concrete one, not yes/no (“What does your AI app send
-to an MCP server before it runs a tool?”): the paragraphs below and the GIF answer it. Put the
+“Day N/30 of explaining AI.”, that is ~53 characters for the hook. The hook may name the technique
+when it asks whether we need it; how it works stays in the third paragraph. It does not repeat the
+frame title verbatim. A question is allowed only as the hook: a practitioner's question about the
+technique or the problem (“Do we really need timeouts?”, “What does your AI app send to an MCP server
+before it runs a tool?”); the paragraphs below and the GIF answer it. Put the
 variants, each with its mechanism, into the card, the recommended one first.
 
 Run the text through `no-ai-slop` with the note “first sentence stays verbatim” (for a series post,
 the label and the hook). A question passes only as the hook: after it, statements.
 
-Then mark two or three short phrases with `**…**`: the problem's outcome (“Anna gets $0”), the
-technique's name and what it gives (“nothing is lost”). The card keeps the marks. LinkedIn has no
+Then mark two or three short phrases with `**…**`: whom the problem hurts or its outcome (“hurts the
+customer's experience”), the technique's name and what it gives or opens (“a backup service”). The card keeps the marks. LinkedIn has no
 markup, so `bold.mjs` (below) turns the marked phrases of the post file into Unicode bold letters in
 place. Search does not find these letters and screen readers stumble on them, so a phrase stays
 short and a whole sentence is never bold.

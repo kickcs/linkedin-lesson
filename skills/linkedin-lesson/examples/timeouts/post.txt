@@ -1,0 +1,5 @@
+Do we really need timeouts?
+
+We often call a service and wait a very long time for its answer. That slows our own services down and 𝗵𝘂𝗿𝘁𝘀 𝘁𝗵𝗲 𝗰𝘂𝘀𝘁𝗼𝗺𝗲𝗿'𝘀 𝗲𝘅𝗽𝗲𝗿𝗶𝗲𝗻𝗰𝗲.
+
+With a 𝘁𝗶𝗺𝗲𝗼𝘂𝘁, we quickly see that the service is down, stop sending it extra requests and switch our system to, say, 𝗮 𝗯𝗮𝗰𝗸𝘂𝗽 𝘀𝗲𝗿𝘃𝗶𝗰𝗲.
