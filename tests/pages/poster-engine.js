@@ -175,6 +175,13 @@
     try { fresh((s) => s.icon("no-such-icon", 0, 0, 24)); } catch (e) { err = e.message; }
     ok(/no such icon/.test(err || ""), `got ${err}`);
   });
+  check("an icon without a parent goes into the parts layer, so its zone dims it", () => {
+    const { s, svg } = fresh((s) => { s.zone("bot", () => s.icon("bot", 60, 318, 170)); s.zone("other", () => s.tx(0, 0, "x", {}, s.layers.parts)); s.focus(2, "other"); });
+    const icon = svg.querySelector('g[transform^="translate(60 318)"]');
+    ok(s.layers.parts.contains(icon), "not in the parts layer");
+    s.render(2.4);
+    eq(+icon.parentNode.getAttribute("opacity"), 0.25);
+  });
   check("the hero counts, jumps and shrinks a wide value to its columns", () => {
     const { s, out: hero } = fresh((s) => { const h = s.hero(375, 464, 645); h.run(1, 2, 0, 1); h.set(3, 60); h.paint(4, null, s.C.red); return h; });
     const at = (t) => { s.render(t); return hero.el.textContent; };

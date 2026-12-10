@@ -155,7 +155,8 @@ The global `Cards` from `assets/kit/cards.js`: `C` (palette), `SANS`, `MONO`, `C
   `tag`, `pill`, `ring(x, y, w, h, color, from, to, out)`;
 - drawings: `phone` (84×136), `bank` (120×110), `db` (84×92), `server` (42×38), each `(x, y, k,
   parent)`; `gear(cx, cy, r)`, `check`, `clock`, `stopwatch`, `icon(name, x, y, size, { color, sw,
-  fill })` — a Lucide icon from `assets/kit/icons.js` in clean strokes;
+  fill }, parent)` — a Lucide icon from `assets/kit/icons.js` in clean strokes, drawn into the cards
+  layer unless a parent is given;
 - the steps panel `steps(x, y, w, title)`: `label`, `row`, `hl`, `done`, `waits`, `bracket`,
   `legend`;
 - the band: `say(lines, from, to)`, `fix(heading, from, [[line, at], …], to)`,

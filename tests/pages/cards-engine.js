@@ -126,6 +126,10 @@
     try { fresh((s) => s.icon("no-such-icon", 0, 0, 24)); } catch (e) { err = e.message; }
     ok(/no such icon/.test(err || ""), `got ${err}`);
   });
+  check("an icon without a parent goes into the cards layer, under the band", () => {
+    const { s, svg } = fresh((s) => s.icon("database", 100, 100, 48));
+    ok(s.layers.cards.contains(svg.querySelector('g[transform^="translate(100 100)"]')), "not in the cards layer");
+  });
   check("a caption is one to three lines; the conclusion one or two", () => {
     const three = fresh((s) => s.say(["a", "b", "c"], 1, 2)).out;
     eq(three.map((n) => n.getAttribute("font-size")).join(), "44,44,44");

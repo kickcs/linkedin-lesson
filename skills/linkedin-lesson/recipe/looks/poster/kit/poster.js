@@ -338,12 +338,13 @@
       add("line", { x1: cx, y1: cy, x2: cx, y2: cy - 8, stroke: color, "stroke-width": 4, "stroke-linecap": "round" }, q);
       return q;
     };
-    // a Lucide icon (assets/kit/icons.js) in clean strokes: size is its width, o.sw the stroke in the frame
+    // a Lucide icon (assets/kit/icons.js) in clean strokes: size is its width, o.sw the stroke in the frame; without a
+    // parent it goes into the parts layer like any drawing, so its zone can dim it
     const icon = (name, x, y, size, o, parent) => {
       const shapes = global.ICONS && global.ICONS[name];
       if (!shapes) throw new Error("no such icon: " + name);
       o = o || {};
-      const k = size / 24, q = at(x, y, k, parent);
+      const k = size / 24, q = at(x, y, k, parent || L.parts);
       const st = { fill: o.fill || "none", stroke: o.color || C.ink, "stroke-width": +((o.sw || Math.max(4, size * 0.073)) / k).toFixed(3), "stroke-linecap": "round", "stroke-linejoin": "round" };
       const pts = (s) => s.trim().split(/[\s,]+/).join(" ");
       for (const e of shapes) {

@@ -188,8 +188,8 @@ The global `Poster` from `assets/kit/poster.js`: `C` (palette), `SANS`, `MONO`, 
 - drawings: `shop(x, y)` (a service, 140×136), `cabinet(x, y)` (a catalog or store, 250×240),
   `shelf(x, y, color)` (recommendations, 240×230), `phone(x, y)` (240×414, the lesson draws the
   screen), `stopwatch(cx, cy)` → `{ group, limit, ringing, hand }`, `watch(cx, cy, color)`,
-  `icon(name, x, y, size, { color, sw, fill })` — a Lucide icon from `assets/kit/icons.js` in clean
-  strokes;
+  `icon(name, x, y, size, { color, sw, fill }, parent)` — a Lucide icon from `assets/kit/icons.js` in
+  clean strokes, drawn into `parts` unless a parent is given, so its zone dims it;
 - the hero `hero(x, y, maxW, { size, fmt, fill })`: `run(from, to, v0, v1)` counts, `set(t, v)`
   jumps, `over(from, to, text)` shows a text instead, `paint(from, to, color)`, `value(t)`, `el`;
 - the band: `say(lines, from, to)`, `tab(heading, from, to)`, `fix(heading, from, [[lines, at], …],
